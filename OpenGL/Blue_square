@@ -1,3 +1,4 @@
+// A blue colored Recatngle with the help of openGL
 
 #include <stdio.h>
 #include <GLFW/glfw3.h>
