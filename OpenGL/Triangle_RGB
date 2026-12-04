@@ -1,3 +1,4 @@
+//A trinagle with all the RGB colors included in it
 
 #include <stdio.h>
 #include <GLFW/glfw3.h>
