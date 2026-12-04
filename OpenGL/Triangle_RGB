@@ -1,0 +1,66 @@
+
+#include <stdio.h>
+#include <GLFW/glfw3.h>
+
+int main()
+{
+    // Initialize GLFW
+    if (!glfwInit())
+    {
+        printf("GLFW initialization failed!\n");
+        return -1;
+    }
+
+    // Request an OpenGL compatibility context
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 2);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
+
+    // Create window
+    GLFWwindow* window = glfwCreateWindow(
+        800, 600, "My First Triangle", NULL, NULL
+    );
+
+    if (!window)
+    {
+        printf("Window creation failed!\n");
+        glfwTerminate();
+        return -1;
+    }
+
+    // Make OpenGL context current
+    glfwMakeContextCurrent(window);
+
+    // Main loop
+    while (!glfwWindowShouldClose(window))
+    {
+        // Background color: black
+        glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        // Draw triangle
+        glBegin(GL_TRIANGLES);
+
+            // First vertex - Red
+            glColor3f(1.0f, 0.0f, 0.0f);
+            glVertex2f(0.0f, 0.7f);
+
+            // Second vertex - Green
+            glColor3f(0.0f, 1.0f, 0.0f);
+            glVertex2f(-0.7f, -0.5f);
+
+            // Third vertex - Blue
+            glColor3f(0.0f, 0.0f, 1.0f);
+            glVertex2f(0.7f, -0.5f);
+
+        glEnd();
+
+        // Display the result
+        glfwSwapBuffers(window);
+        glfwPollEvents();
+    }
+
+    // Close GLFW
+    glfwTerminate();
+
+    return 0;
+}
